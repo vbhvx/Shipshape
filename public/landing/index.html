@@ -114,6 +114,16 @@
     .app > .app__pane + .app__pane { border-top: 0; }
   }
 </style>
+<style id="tone-60-30-10">
+/* 60-30-10: the ground (--bg) holds ~60%, ink, surface and the dark band ~30%, the accent ~10%:
+   one headline phrase, the buttons, links, one full accent band and the closing word. */
+.hl { color: var(--p-accent); }
+.footer--dark .hl, .ground-inverse .hl { color: color-mix(in oklab, var(--p-accent) 58%, #fff); background: none; }
+.link { color: var(--p-accent); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .close__word { color: color-mix(in oklab, var(--p-accent) 58%, #fff); }
+.ground-brand .btn--primary { box-shadow: none; }
+</style>
 </head>
 <body>
 <!-- type: software
@@ -175,7 +185,7 @@
   <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
-        <h1 id="hero-h">AI builder for Next.js apps</h1>
+        <h1 id="hero-h">AI builder for <span class="hl">Next.js apps</span></h1>
         <p class="hero__lead">Describe the app in plain English. Shipshape plans the routes and data, writes the TypeScript, builds it in a sandbox and retries a failed build up to 3 times.</p>
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="Apps built in Shipshape: a Kanban board, an expense tracker and a team workspace, each beside its plan, build log or version">
@@ -355,7 +365,7 @@
     </div>
   </section>
 
-  <section class="section statement" id="statement" data-moment="word-highlight" aria-label="What Shipshape builds">
+  <section class="section statement ground-brand" id="statement" data-moment="word-highlight" aria-label="What Shipshape builds">
     <div class="wrap">
       <p class="t-label">What it builds</p>
       <p class="mo-wh__text">Shipshape writes Next.js apps and nothing else. Every build runs in a locked container, every change becomes a version you can compare, and a bad edit is <strong>one restore</strong> away.</p>
